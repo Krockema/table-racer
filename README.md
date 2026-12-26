@@ -1,26 +1,25 @@
-# Top-Down Racer
+# Table Racer
 
-A browser racing game in a single HTML file, plus one library file for online play. No build step, no installation.
+A browser racing game for two players on one screen, made to be projected flat onto a table. It also works alone against the computer, or online with an invite link. One HTML file, plus one library file for online play. No build step, no installation.
 
 ## Play
 
-Play online: https://krockema.github.io/top-down-racer/
+Play online: https://krockema.github.io/table-racer/
 
-Or open `index.html` in a browser. The 3D view loads Three.js from a public CDN, so it needs an internet connection.
+Or open `index.html` in a browser. The 3D cars are drawn with Three.js from a public CDN, so they need an internet connection. Without it, simpler cars are drawn.
 
 ## What's inside
 
-- **Single player:** eight tracks (Green Park, City, Desert, Jungle, Lava, Waterfall, Ice, Neon Coaster), five laps per race, ghost car, jumps, and a car workshop with cosmetic parts
-- **Three cameras:** isometric, top-down and 3D chase view
-- **Two-player table race:** six one-screen tracks with cars on invisible rails, made to be projected flat onto a table. Three of them have loops or corkscrews
-- **Computer opponent:** the table race also works alone, against a weak, medium or strong computer driver
-- **Track records:** the best lap of every table track is kept, separately for Easy and Pro
-
-- **Online table race:** the same race on two devices, connected with an invite link
+- **Six one-screen tracks** with cars on invisible rails. Three of them have loops or corkscrews
+- **Computer opponent:** weak, medium or strong
+- **Online race:** the same race on two devices, connected with an invite link
+- **Easy and Pro:** in Easy the car never flies off, in Pro it can
+- **Track records:** the best lap of every track is kept, separately for Easy and Pro
+- **Two pictures:** flat for the table, or isometric
 
 ## Play online
 
-1. Open the table race and press **Play online**.
+1. Press **Play online**.
 2. Send the link to the other player and keep the page open.
 3. When both are connected, the player who sent the link picks the track and starts.
 
@@ -32,26 +31,26 @@ Online play needs the hosted page. It does not work from a local file.
 
 ## Controls
 
-| Single player | Key |
-|---|---|
-| Drive and steer | Arrow keys or WASD |
-| Handbrake | Space |
-| Camera | V |
-| Steering mode | C |
-| Restart | R |
-| Sound: loud, quiet, off | M |
-
-| Table race | Gas | Change lane |
+| Player | Gas | Change lane |
 |---|---|---|
 | Player 1 | W | A or D |
 | Player 2 | Arrow up | Arrow left or right |
 
 Online and against the computer, both sets of keys drive your own car.
 
+| Other keys | |
+|---|---|
+| Start, or race again | Enter |
+| Restart (not online) | R |
+| Flat or isometric picture | V |
+| Back to the menu | Escape |
+| Sound: loud, quiet, off | M |
+
 Game controllers and touch screens work too.
 
 ## Good to know
 
-- Scores, table race records, coins and settings are stored in the browser. Laps driven by the computer or by the other player online do not count as your records. The shared score board only works in the version hosted on Claude.
+- Records and settings are stored in the browser. Laps driven by the computer or by the other player online do not count as your records.
+- The game began as the table race inside [Top-Down Racer](https://github.com/Krockema/top-down-racer) and uses the same storage names. Where both are hosted on the same site, earlier records, settings and the car from its workshop carry over.
 - `lib/trystero.min.js` is [Trystero](https://github.com/dmotz/trystero) 0.27.0 (MIT), which connects the two browsers. It is loaded only for online play. To rebuild it, run `npm i trystero@0.27.0 esbuild`, then `echo "export {joinRoom} from 'trystero'" | npx esbuild --bundle --minify --format=esm --target=es2020`.
 - All sounds and graphics are generated in code.
