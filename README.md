@@ -14,7 +14,8 @@ Or open `index.html` in a browser. The 3D cars are drawn with Three.js from a pu
 - **Computer opponent:** weak, medium or strong
 - **Online race:** the same race on two devices, connected with an invite link
 - **Easy and Pro:** in Easy the car never flies off, in Pro it can
-- **Track records:** the best lap of every track is kept, separately for Easy and Pro
+- **Items on the road:** shield, oil slick and grip tires, with a button to switch them off
+- **Track records:** the best lap of every track is kept, separately for Easy and Pro, and separately for races with and without items
 - **Two pictures:** flat for the table, or isometric
 
 ## Play online
@@ -47,6 +48,18 @@ Online and against the computer, both sets of keys drive your own car.
 | Sound: loud, quiet, off | M |
 
 Game controllers and touch screens work too.
+
+## Items
+
+Items work the moment you drive over them. After one is taken, another one appears at the same spot two seconds later, often in the other lane.
+
+| Item | What it does |
+|---|---|
+| Shield (blue) | Saves you once, from oil or from flying off in Pro |
+| Oil slick (purple) | Drops behind you. The other car spins and slows down if it drives over it. It dries up after 25 seconds, and your own oil does not harm you |
+| Grip tires (green) | Lets you take the next three bends faster, without lifting at the stripe in Easy |
+
+Switch them off with **Items off** in the menu. Online, the player who sent the link decides.
 
 ## Good to know
 
