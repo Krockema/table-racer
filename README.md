@@ -10,7 +10,9 @@ Or open `index.html` in a browser. The 3D cars are drawn with Three.js from a pu
 
 ## What's inside
 
-- **Six one-screen tracks** with cars on invisible rails. Three of them have loops or corkscrews
+- **Eight one-screen tracks** with cars on invisible rails. Four of them have loops or corkscrews
+- **Waterfall Pass:** a short mountain tunnel that ends behind a waterfall, and three jumps over the river. Speed decides how far a car flies. In Easy every car reaches the other side, in Pro a car that is too slow falls into the water
+- **Volcano:** a track round a volcano, with two bridges over its lava
 - **Computer opponent:** weak, medium or strong
 - **Online race:** the same race on two devices, connected with an invite link
 - **Easy and Pro:** in Easy the car never flies off, in Pro it can
