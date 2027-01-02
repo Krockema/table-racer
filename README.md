@@ -19,6 +19,8 @@ Or open `index.html` in a browser. The 3D cars are drawn with Three.js from a pu
 - **Items on the road:** shield, oil slick and grip tires, with a button to switch them off
 - **Track records:** the best lap of every track is kept, separately for Easy and Pro, and separately for races with and without items
 - **Two pictures:** flat for the table, or isometric
+- **Living landscapes:** trees, houses, grandstands, ponds and lava lakes beside the road, each track with its own weather of leaves, snow, dust or embers
+- **Effects:** wheels that roll and steer, headlights on dark tracks, tyre smoke and marks, sparks, flames and flying dirt
 
 ## Play online
 
@@ -68,4 +70,6 @@ Switch them off with **Items off** in the menu. Online, the player who sent the 
 - Records and settings are stored in the browser. Laps driven by the computer or by the other player online do not count as your records.
 - The game began as the table race inside [Top-Down Racer](https://github.com/Krockema/top-down-racer) and uses the same storage names. Where both are hosted on the same site, earlier records, settings and the car from its workshop carry over.
 - `lib/trystero.min.js` is [Trystero](https://github.com/dmotz/trystero) 0.27.0 (MIT), which connects the two browsers. It is loaded only for online play. To rebuild it, run `npm i trystero@0.27.0 esbuild`, then `echo "export {joinRoom} from 'trystero'" | npx esbuild --bundle --minify --format=esm --target=es2020`.
+- To give a track its look, a theme in `THEMES` names a `kit` (plants, ground and particles, see `KITS`); `dark: true` switches the headlights on.
+- On slow devices the game drops cloud shadows and drifting particles by itself.
 - All sounds and graphics are generated in code.
