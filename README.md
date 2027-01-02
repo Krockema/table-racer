@@ -1,6 +1,6 @@
 # Table Racer
 
-A browser racing game for two players on one screen, made to be projected flat onto a table. It also works alone against the computer, or online with an invite link. One HTML file, plus one library file for online play. No build step, no installation.
+A browser racing game for two players on one screen, for example projected onto a table. It also works alone against the computer, or online with an invite link. One HTML file, plus one library file for online play. No build step, no installation.
 
 ## Play
 
@@ -10,13 +10,15 @@ Or open `index.html` in a browser. The 3D cars are drawn with Three.js from a pu
 
 ## What's inside
 
-- **Six one-screen tracks** with cars on invisible rails. Three of them have loops or corkscrews
+- **Eight one-screen tracks** with cars on invisible rails. Four of them have loops or corkscrews
+- **Waterfall Pass:** a short mountain tunnel that ends behind a waterfall, and three jumps over the river. Speed decides how far a car flies. In Easy every car reaches the other side, in Pro a car that is too slow falls into the water
+- **Volcano:** a track round a volcano, with two bridges over its lava
 - **Computer opponent:** weak, medium or strong
 - **Online race:** the same race on two devices, connected with an invite link
 - **Easy and Pro:** in Easy the car never flies off, in Pro it can
 - **Items on the road:** shield, oil slick and grip tires, with a button to switch them off
 - **Track records:** the best lap of every track is kept, separately for Easy and Pro, and separately for races with and without items
-- **Two pictures:** flat for the table, or isometric
+- **Isometric picture** of the whole track
 - **Living landscapes:** trees, houses, grandstands, ponds and lava lakes beside the road, each track with its own weather of leaves, snow, dust or embers
 - **Effects:** wheels that roll and steer, headlights on dark tracks, tyre smoke and marks, sparks, flames and flying dirt
 
@@ -45,7 +47,6 @@ Online and against the computer, both sets of keys drive your own car.
 |---|---|
 | Start, or race again | Enter |
 | Restart (not online) | R |
-| Flat or isometric picture | V |
 | Back to the menu | Escape |
 | Sound: loud, quiet, off | M |
 
