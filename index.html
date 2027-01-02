@@ -94,7 +94,6 @@
       <div><h2>Race length</h2><div class="tracks" id="tbLaps"></div></div>
       <div><h2>Items on the road</h2><div class="tracks" id="tbItems"></div><div class="note" id="tbItemsNote"></div></div>
       <div class="tbLocal tbTwo"><h2>Players sit</h2><div class="tracks" id="tbSeats"></div></div>
-      <div><h2>Picture</h2><div class="tracks" id="tbView"></div></div>
       <div><h2>Background</h2><div class="tracks" id="tbBg"></div></div>
       <div class="tbLocal tbTwo"><h2>Controllers</h2><div class="tracks" id="tbShare"></div></div>
     </div>
@@ -844,8 +843,8 @@ const TT={ // corner points on a 2400 x 1150 board; corners are rounded, bridges
   pasta:{name:'Ice Spaghetti',rec:'pasta2',theme:'winter',p:[[80,1018],[80,60],[560,60],[1090,700],[1560,700],[1560,320],[560,700],[310,700],[310,360],[1230,60],[2320,60],[2320,385],[1810,385],[1810,700],[2320,700],[2320,1018]],el:[['loop',1770,1018],['loop',770,1018]]},
   tour:{name:'Grand Tour',rec:'tour2',theme:'lava',p:[[80,1018],[80,60],[440,60],[440,540],[700,700],[960,540],[960,215],[2320,215],[2320,457],[1400,457],[1400,700],[2320,700],[2320,1018]],el:[['loop',1870,1018],['screw',1270,1018],['loop',670,1018],['screw',1440,215]]},
   mega:{name:'Mega Knot',rec:'mega2',theme:'city',p:[[80,1018],[80,475],[1480,475],[1480,130],[400,130],[400,700],[1180,700],[1180,290],[2320,290],[2320,495],[1760,495],[1760,700],[2320,700],[2320,1018]],el:[['loop',1870,1018],['screw',1270,1018],['loop',670,1018],['loop',970,130]]},
-  falls:{name:'Waterfall Pass',theme:'falls',p:[[80,1018],[80,60],[560,60],[560,700],[1540,700],[1540,400],[1240,260],[1240,60],[2320,60],[2320,400],[1900,400],[1900,700],[2320,700],[2320,1018]],jp:[[960,700],[1480,1018],[640,1018]],
-    riv:[{w:150,c:'water',p:[[440,455],[560,470],[700,480]]},{w:104,c:'water',p:[[640,470],[800,505],[930,520],[960,600],[960,700],[960,790],[1060,858],[1250,856],[1420,850],[1480,930],[1480,1060],[1480,3400]]},{w:104,c:'water',p:[[960,740],[930,830],[820,858],[690,852],[640,930],[640,1060],[640,3400]]}]},
+  falls:{name:'Waterfall Pass',theme:'falls',p:[[80,60],[80,1018],[2320,1018],[2320,700],[1900,700],[1900,400],[2320,400],[2320,60],[1240,60],[1240,260],[1540,400],[1540,700],[560,700],[560,60]],jp:[[640,1018],[1480,1018],[1120,700]],
+    riv:[{w:170,c:'water',p:[[-20,708],[80,705],[200,715]]},{w:104,c:'water',p:[[130,715],[280,730],[360,800],[480,858],[640,856],[860,852],[1120,860],[1420,850],[1480,930],[1480,1060],[1480,3400]]},{w:104,c:'water',p:[[560,858],[640,880],[640,1000],[640,1100],[640,3400]]},{w:104,c:'water',p:[[1060,440],[1100,520],[1120,600],[1120,700],[1120,790],[1150,858]]},{w:190,c:'water',p:[[1000,420],[1060,440]]}]},
   volcano:{name:'Volcano',theme:'volcano',p:[[80,1018],[80,560],[420,560],[420,310],[80,310],[80,60],[700,60],[700,480],[820,760],[1580,760],[1700,480],[1700,60],[2320,60],[2320,360],[2020,360],[2020,700],[2320,700],[2320,1018]],el:[['loop',1800,1018],['screw',585,1018]],br:[[1200,760],[1200,1018]],
     riv:[{w:110,c:'lava',p:[[1185,640],[1200,700],[1200,800],[1180,890],[1200,970],[1200,1080],[1200,3400]]}]}
 };
@@ -872,14 +871,14 @@ const THEMES={
   volcano:{g:'#171012',road:'#2c2a30',k:['#d9560f','#151314'],line:'#ff8f33',b:['rgba(0,0,0,.45)','rgba(150,55,25,.3)'],rock:['#251d1f','#352a2c','#4a3b3c'],dark:true,night:.16,kit:'lava'},
   black:{kit:'none',g:'#000000',road:'#33363f',k:['#ff4b3e','#ffffff'],line:'#ffe65a',b:null}
 };
-const TB={phase:'lobby',view:'top',trk:'snake',laps:5,seats:'facing',bg:'scene',easy:[true,true],col:[null,'blue'],share:false,items:true,it:[],got:[],oil:[],bot:0,key:'',cars:[],clk:0,pd:[],stripes:[],bend:[],t:0,P:[],n:0,pads:[-1,-1],pPrev:{},touch:[{},{}],kb:[{},{}]};
+const TB={phase:'lobby',view:'iso',trk:'snake',laps:5,seats:'facing',bg:'scene',easy:[true,true],col:[null,'blue'],share:false,items:true,it:[],got:[],oil:[],bot:0,key:'',cars:[],clk:0,pd:[],stripes:[],bend:[],t:0,P:[],n:0,pads:[-1,-1],pPrev:{},touch:[{},{}],kb:[{},{}]};
 let PROT=.33,PROS=700;
 const PADT=4,padLane=k=>(Math.floor(TB.clk/PADT)+k)&1;
 const RW=57,LANE=25,CARL=78,VMAX=648;
-try{const d=JSON.parse(localStorage.getItem(STORE_KEY+'-table'));if(d){for(const k of ['view','trk','seats','bg','share','items'])if(typeof d[k]===typeof TB[k])TB[k]=d[k];if([3,5,10].indexOf(d.laps)>=0)TB.laps=d.laps;if(Array.isArray(d.easy))TB.easy=[!!d.easy[0],!!d.easy[1]];if(Array.isArray(d.col))TB.col=d.col.map(c=>SHOP.paint.items.some(i=>i[0]===c)?c:null);if(!TT[TB.trk])TB.trk='snake';if([1,2,3].indexOf(d.bot)>=0)TB.bot=d.bot;}}catch(e){}
+try{const d=JSON.parse(localStorage.getItem(STORE_KEY+'-table'));if(d){for(const k of ['trk','seats','bg','share','items'])if(typeof d[k]===typeof TB[k])TB[k]=d[k];if([3,5,10].indexOf(d.laps)>=0)TB.laps=d.laps;if(Array.isArray(d.easy))TB.easy=[!!d.easy[0],!!d.easy[1]];if(Array.isArray(d.col))TB.col=d.col.map(c=>SHOP.paint.items.some(i=>i[0]===c)?c:null);if(!TT[TB.trk])TB.trk='snake';if([1,2,3].indexOf(d.bot)>=0)TB.bot=d.bot;}}catch(e){}
 function tbStore(){
   const q=NET.on?Object.assign({},TB,NET.keep):TB; // the other player's choices are not saved here
-  try{localStorage.setItem(STORE_KEY+'-table',JSON.stringify({view:q.view,trk:q.trk,laps:q.laps,seats:q.seats,bg:q.bg,easy:q.easy,col:q.col,share:q.share,items:q.items,bot:q.bot}));}catch(e){}
+  try{localStorage.setItem(STORE_KEY+'-table',JSON.stringify({trk:q.trk,laps:q.laps,seats:q.seats,bg:q.bg,easy:q.easy,col:q.col,share:q.share,items:q.items,bot:q.bot}));}catch(e){}
   if(NET.on)netSettings();
 }
 const botOn=()=>TB.bot>0&&!NET.on;
@@ -996,7 +995,7 @@ function tbAt(s,off){ // position on the rails
   }
   return {x:a[0]+(b[0]-a[0])*u-ty*off,y:a[1]+(b[1]-a[1])*u+tx*off,z:a[2]+(b[2]-a[2])*u,a:Math.atan2(ty,tx),sl:(b[2]-a[2])/8,k:TB.K[i],i:i,rp:TB.rp[i]};
 }
-const iso2=()=>TB.view==='iso';
+const iso2=()=>TB.view==='iso'; // always so: the players can no longer choose the picture from above, its drawing code is still here
 function tp(x,y,z){if(iso2()){const p=proj(x,y);p[1]-=(z||0)*zoomNow;return p;}return [W/2+(x-camX)*zoomNow,H/2+(y-camY)*zoomNow];}
 // stunts keep their height in the flat view too: seen slightly from the front
 function tq(x,y,z){return iso2()?tp(x,y,z):tp(x,y-SHEAR*z,0);}
@@ -1375,14 +1374,14 @@ function tbPose(c,dt){ // the body: nose follows the flight path with some delay
 const vnoise=(()=>{const h=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s);},f=t=>t*t*(3-2*t);return (x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=f(x-i),v=f(y-j);return (h(i,j)*(1-u)+h(i+1,j)*u)*(1-v)+(h(i,j+1)*(1-u)+h(i+1,j+1)*u)*v;};})();
 const bell=(x,y,cx,cy,a,b)=>Math.exp(-(((x-cx)/a)**2)-(((y-cy)/b)**2));
 const HILLS={
-  falls:{x0:225,x1:1190,y0:165,y1:400,step:22,cliff:true,fall:{x:560,y:400,w:92,gate:68,high:82},
-    h(x,y){
+  falls:{x0:-280,x1:410,y0:330,y1:620,step:22,cliff:true,fall:{x:80,y:620,w:92,gate:68,high:82},
+    h(x,y){ // the high peak stands so far forward that it hides only the straight
       if(x<=this.x0||x>=this.x1||y<=this.y0||y>this.y1)return 0;
-      const e=sst(x,225,400)*(1-sst(x,930,1190))*sst(y,165,300),c=bell(x,0,560,0,75,1),r=vnoise(x/46,y/46)*46+vnoise(x/17,y/17)*16;
-      return Math.max(0,-9+e*((150+r-20)*(1-c)+158*c+130*bell(x,y,800,315,120,75)+55*bell(x,y,1000,330,90,70)+46*bell(x,y,400,330,70,70)));
+      const e=sst(x,-280,-120)*(1-sst(x,270,410))*sst(y,330,470),c=bell(x,0,80,0,75,1),r=vnoise(x/46+9,y/46)*46+vnoise(x/17,y/17)*16;
+      return Math.max(0,-9+e*((140+r-20)*(1-c)+158*c+30*bell(x,y,-95,530,80,75)+85*bell(x,y,285,585,55,45)));
     },
     col(x,y,z,up){
-      if(z<13)return '#1b2e26';
+      if(z<13&&up>.8)return '#1b2e26';
       if(z>205+vnoise(x/20,y/20)*34)return '#a9bccb';
       return up>.8&&z<190?(vnoise(x/30,y/30)>.45?'#2c4a38':'#35543d'):vnoise(x/25,y/18)>.5?'#47505b':'#3b434e';
     }},
@@ -1401,7 +1400,7 @@ const tbLavaX=y=>1200+16*Math.sin(y/38);
 const tbHill=()=>HILLS[TB.trk];
 function tbCovered(x,y){ // is this place on the ground hidden by the mountain, in either picture?
   const h=tbHill();if(!h)return false;
-  for(let d=0;d<430;d+=10)if(h.h(x,y+d)*SHEAR>d+2||h.h(x+d,y+d)*ISO_C>d+2)return true;
+  for(let d=0;d<430;d+=10)if(h.h(x,y+d)*SHEAR>d+2||h.h(x+d,y+d)*Math.SQRT2>d+2)return true;
   return false;
 }
 const tbBehind=(x,y)=>{const h=tbHill();return !!h&&y<h.y1&&x<h.x1;}; // drawn before the mountain; everything else stands in front of it
@@ -1489,7 +1488,7 @@ function tbHillDraw(){ // the mountain as a picture of its own, laid over the ca
   if(m){
     const q=tq(m[0],m[1],169),l=[];for(const [e,c] of [[46,'#8f2408'],[40,'#e8480a'],[28,'#ff8a1c']]){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(q[0],q[1],e*zoomNow,e*zoomNow*(iso2()?.5:.84),0,0,7);ctx.fill();}
     for(let y=424;y<=650;y+=6)l.push([tbLavaX(y),y]);stream(l,[[46,'#3a1208'],[34,'#c93a08'],[22,'#f2660f']]);
-  } else {const l=[];for(let y=268;y<=398;y+=8)l.push([560+10*Math.sin(y/22)*(1-sst(y,340,398)),y]);stream(l,[[70,'#26485a'],[58,'#1f6f94'],[36,'#3a96bf']]);}
+  } else {const l=[];for(let d=-132;d<=-2;d+=8)l.push([h.fall.x+10*Math.sin(d/22)*(1-sst(d,-60,-2)),h.fall.y+d]);stream(l,[[70,'#26485a'],[58,'#1f6f94'],[36,'#3a96bf']]);}
   if(!h.cliff)return;
   ctx.lineWidth=.8;ctx.lineJoin='round';
   const y=h.y1,N=nx*2; // the rock face at the front
@@ -1510,7 +1509,7 @@ function tbHillLive(){ // falling water, glowing lava
   const f=h.fall,t=TB.clk;
   if(f){
     const y=f.y+5,top=x=>h.h(x,h.y1)+3,N=12;
-    for(const o of [-26,-4,20])tbCone([270,300,330,360,400].map(v=>[f.x+o,v,h.h(f.x+o,v)+4]),3,t*90+o,[16,26],'rgba(200,236,250,.6)');
+    for(const o of [-26,-4,20])tbCone([-130,-100,-70,-40,0].map(v=>[f.x+o,f.y+v,h.h(f.x+o,f.y+v)+4]),3,t*90+o,[16,26],'rgba(200,236,250,.6)');
     const A=tq(f.x,y,top(f.x)),B=tq(f.x,y,0),g=ctx.createLinearGradient(0,A[1],0,B[1]);g.addColorStop(0,'rgba(120,195,230,.95)');g.addColorStop(.55,'rgba(130,200,235,.72)');g.addColorStop(1,'rgba(215,242,255,.85)');
     ctx.fillStyle=g;ctx.beginPath();for(let k=0;k<=N;k++){const x=f.x-f.w+2*f.w*k/N;ctx.lineTo(...tq(x,y,top(x)));}for(let k=N;k>=0;k--)ctx.lineTo(...tq(f.x-f.w+2*f.w*k/N,y,0));ctx.closePath();ctx.fill();
     for(let k=0;k<26;k++){const x=f.x-f.w+4+(2*f.w-8)*k/25,z=top(x);tbCone([[x,y,z],[x,y,0]],k%3?3:5,t*(210+k*37%70)+k*53,[22+k*7%18,18+k*11%26],k%4?'rgba(232,248,255,.6)':'rgba(70,150,195,.55)');}
@@ -1773,7 +1772,6 @@ function tbKey(e,down){
   if(k){e.preventDefault();if(k[1]==='gas')TB.kb[k[0]][e.code]=down;else if(down&&!e.repeat)tbSwitch(k[0]);const b=TB.kb[k[0]];b.gas=k[0]?!!(b.ArrowUp||b.ArrowDown):!!(b.KeyW||b.KeyS);return;}
   if(!down||e.repeat)return;
   if(e.code==='Escape'){if(TB.phase!=='lobby')tbLobby();else if(NET.on)netClose();}
-  if(e.code==='KeyV'){TB.view=iso2()?'top':'iso';tbStore();tbUI();}
   if((e.code==='Enter'&&(TB.phase==='lobby'||TB.phase==='done'))||(e.code==='KeyR'&&TB.phase!=='lobby'&&!NET.on)){e.preventDefault();tbStart();}
 }
 // --- drawing
@@ -1985,7 +1983,6 @@ function tbUI(){
   seg('tbItems',[[true,'Items on'],[false,'Items off']],TB.items,v=>TB.items=v,guest);
   $('tbItemsNote').textContent=TB.items?'Drive over them: the blue shield saves you once, the purple oil makes the other car spin, green grip tires make the next 3 bends faster. Best laps with items are kept apart.':'A plain race with boost arrows only.';
   seg('tbSeats',[['facing','Face to face'],['side','Side by side']],TB.seats,v=>TB.seats=v);
-  seg('tbView',[['top','Flat (table)'],['iso','Isometric']],TB.view,v=>TB.view=v);
   seg('tbBg',[['scene','Landscape'],['black','Black']],TB.bg,v=>TB.bg=v);
   seg('tbShare',[[false,'One each'],[true,'Share one']],TB.share,v=>{TB.share=v;if(v)TB.pads[1]=-1;});
   seg('tbBot',[[0,'Person'],[1,'Computer: weak'],[2,'Computer: medium'],[3,'Computer: strong']],TB.bot,v=>TB.bot=v);
